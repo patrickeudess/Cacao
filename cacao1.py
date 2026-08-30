@@ -14,7 +14,7 @@ from auth_system import auth
 
 # Configuration de la page - DOIT ÊTRE LE PREMIER APPEL STREAMLIT
 st.set_page_config(
-    page_title="🎯 MON CACAO - IA PRÉDICTIVE", 
+    page_title="🎯 MON CACAO - IA PRÉDICTIVE",
     page_icon="🌱",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -62,11 +62,11 @@ st.markdown("""
             padding: 1.5rem 1rem !important;
             border-right: 3px solid var(--accent-color) !important;
         }
-        
+
         section[data-testid="stSidebar"] > div {
             background: transparent !important;
         }
-        
+
         /* Logo et titre de la barre latérale */
         section[data-testid="stSidebar"] .stTitle {
             background: linear-gradient(45deg, var(--accent-color), #FFA500) !important;
@@ -93,7 +93,7 @@ st.markdown("""
             40% { transform: translateY(-10px); }
             60% { transform: translateY(-5px); }
         }
-        
+
         /* Navigation moderne */
         section[data-testid="stSidebar"] .stSubheader {
             color: var(--accent-color) !important;
@@ -109,13 +109,13 @@ st.markdown("""
             border: 2px solid var(--accent-color) !important;
             box-shadow: var(--box-shadow) !important;
         }
-        
+
         /* Boutons de navigation modernes */
         section[data-testid="stSidebar"] .stRadio > div {
             background: transparent !important;
             border: none !important;
         }
-        
+
         section[data-testid="stSidebar"] .stRadio label {
             color: white !important;
             font-size: 1rem !important;
@@ -129,14 +129,14 @@ st.markdown("""
             border: 2px solid transparent !important;
             backdrop-filter: blur(10px) !important;
         }
-        
+
         section[data-testid="stSidebar"] .stRadio label:hover {
             background: rgba(255,255,255,0.2) !important;
             transform: translateX(8px) scale(1.02) !important;
             border-color: var(--accent-color) !important;
             box-shadow: 0 6px 12px rgba(0,0,0,0.2) !important;
         }
-        
+
         section[data-testid="stSidebar"] .stRadio label[data-checked="true"] {
             background: linear-gradient(135deg, var(--accent-color), #FFA500) !important;
             color: var(--secondary-color) !important;
@@ -159,7 +159,7 @@ st.markdown("""
             text-transform: uppercase !important;
             letter-spacing: 1px !important;
         }
-        
+
         .stButton > button:hover {
             transform: translateY(-2px) !important;
             box-shadow: 0 8px 16px rgba(0,0,0,0.2) !important;
@@ -203,7 +203,7 @@ st.markdown("""
             transition: var(--transition) !important;
             background: #f8f9fa !important;
         }
-        
+
         div[data-testid="stTextInput"] input:focus,
         div[data-testid="stNumberInput"] input:focus,
         div[data-testid="stSelectbox"] select:focus {
@@ -218,13 +218,13 @@ st.markdown("""
             font-weight: 700 !important;
             color: var(--primary-color) !important;
         }
-        
+
         div[data-testid="stMetricLabel"] {
             font-size: 1rem !important;
             font-weight: 600 !important;
             color: var(--text-primary) !important;
         }
-        
+
         div[data-testid="stMetricDelta"] {
             font-size: 0.9rem !important;
             font-weight: 500 !important;
@@ -237,7 +237,7 @@ st.markdown("""
             border-bottom: 2px solid #e9ecef !important;
             padding-bottom: 0.5rem !important;
         }
-        
+
         .stTabs [data-baseweb="tab"] {
             background: linear-gradient(135deg, #f8f9fa, #e9ecef) !important;
             border-radius: var(--border-radius) var(--border-radius) 0 0 !important;
@@ -247,7 +247,7 @@ st.markdown("""
             transition: var(--transition) !important;
             border: 2px solid transparent !important;
         }
-        
+
         .stTabs [aria-selected="true"] {
             background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
             color: white !important;
@@ -264,7 +264,7 @@ st.markdown("""
             text-align: center !important;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.1) !important;
         }
-        
+
         h2 {
             color: var(--secondary-color) !important;
             font-size: 2rem !important;
@@ -273,7 +273,7 @@ st.markdown("""
             border-left: 4px solid var(--accent-color) !important;
             padding-left: 1rem !important;
         }
-        
+
         h3 {
             color: var(--text-primary) !important;
             font-size: 1.5rem !important;
@@ -457,18 +457,18 @@ def logout():
 # ─── FONCTION BANNIÈRE UNIFORME ───────────────────────────────────────────────
 def create_header_banner(page_context=""):
     """Crée une bannière d'en-tête uniforme pour toutes les pages avec contexte spécifique"""
-    
+
     # Déterminer le statut de l'utilisateur
     if st.session_state.user_id is not None:
         status_text = "En ligne"
         status_color = "#28a745"
         user_role = "Agriculteur"
         username = st.session_state.username if hasattr(st.session_state, 'username') else "Utilisateur"
-        
+
         # Déterminer le contexte de la page pour personnaliser la bannière
         page_icon = "🍃"
         page_subtitle = ""
-        
+
         if "Soumettre" in page_context:
             page_icon = "📥"
             page_subtitle = "Soumission de données"
@@ -490,23 +490,23 @@ def create_header_banner(page_context=""):
         elif "Prédiction" in page_context:
             page_icon = "🎯"
             page_subtitle = "Prédiction IA"
-        
+
         # Bouton de déconnexion avec style amélioré
         logout_button = f"""
             <div style="display: flex; align-items: center; gap: 12px;">
                 <span style="font-size: 14px; opacity: 0.9;">👤 {username}</span>
-                <button onclick="window.location.href='/?nav=🚪+Déconnexion'" 
-                        style="background: linear-gradient(135deg, #28a745, #20c997); 
-                               color: white; 
-                               border: none; 
-                               padding: 10px 18px; 
-                               border-radius: 8px; 
-                               cursor: pointer; 
-                               font-weight: 600; 
+                <button onclick="window.location.href='/?nav=🚪+Déconnexion'"
+                        style="background: linear-gradient(135deg, #28a745, #20c997);
+                               color: white;
+                               border: none;
+                               padding: 10px 18px;
+                               border-radius: 8px;
+                               cursor: pointer;
+                               font-weight: 600;
                                font-size: 14px;
-                               box-shadow: 0 3px 8px rgba(0,0,0,0.15); 
-                               display: flex; 
-                               align-items: center; 
+                               box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+                               display: flex;
+                               align-items: center;
                                gap: 8px;
                                transition: all 0.3s ease;
                                hover: transform: translateY(-2px);
@@ -523,7 +523,7 @@ def create_header_banner(page_context=""):
         page_icon = "🍃"
         page_subtitle = ""
         logout_button = ""
-    
+
     banner_html = f"""
     <div style="
         background: linear-gradient(135deg, #2E8B57 0%, #3CB371 100%);
@@ -549,13 +549,13 @@ def create_header_banner(page_context=""):
             background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
             animation: shine 3s infinite;
         "></div>
-        
+
         <!-- Logo et titre -->
         <div style="display: flex; align-items: center; gap: 15px; position: relative; z-index: 2;">
             <div style="
-                display: flex; 
-                align-items: center; 
-                gap: 10px; 
+                display: flex;
+                align-items: center;
+                gap: 10px;
                 font-size: 26px;
                 background: rgba(255,255,255,0.1);
                 padding: 8px 12px;
@@ -567,19 +567,19 @@ def create_header_banner(page_context=""):
             </div>
             <div>
                 <h1 style="
-                    margin: 0; 
-                    font-size: 32px; 
-                    font-weight: 800; 
+                    margin: 0;
+                    font-size: 32px;
+                    font-weight: 800;
                     color: white;
                     text-shadow: 0 3px 6px rgba(0,0,0,0.3);
                     letter-spacing: 1px;
                 ">Mon Cacao</h1>
                 <div style="display: flex; align-items: center; gap: 10px; font-size: 15px; margin-top: 6px;">
                     <div style="
-                        width: 10px; 
-                        height: 10px; 
-                        background-color: {status_color}; 
-                        border-radius: 50%; 
+                        width: 10px;
+                        height: 10px;
+                        background-color: {status_color};
+                        border-radius: 50%;
                         display: inline-block;
                         box-shadow: 0 0 8px {status_color};
                         animation: pulse 2s infinite;
@@ -590,12 +590,12 @@ def create_header_banner(page_context=""):
                 </div>
             </div>
         </div>
-        
+
         <!-- Bouton de déconnexion -->
         <div style="position: relative; z-index: 2;">
             {logout_button}
         </div>
-        
+
         <!-- CSS pour les animations -->
         <style>
             @keyframes shine {{
@@ -609,7 +609,7 @@ def create_header_banner(page_context=""):
         </style>
     </div>
     """
-    
+
     st.markdown(banner_html, unsafe_allow_html=True)
 
 # ─── INTERFACE STREAMLIT ──────────────────────────────────────────────────────
@@ -639,10 +639,10 @@ else:
 if choice == "📝 Inscription":
     # Création d'une mise en page à trois colonnes pour centrer le contenu
     col1, col2, col3 = st.columns([1,2,1])
-    
+
     with col2:
         st.title("🎯 INSCRIPTION")
-        
+
         # Container stylisé pour le formulaire d'inscription
         with st.container():
             st.markdown("""
@@ -661,25 +661,25 @@ if choice == "📝 Inscription":
                     </p>
                 </div>
             """, unsafe_allow_html=True)
-            
+
             # Formulaire d'inscription amélioré
             with st.form("signup_form"):
                 col1, col2 = st.columns(2)
-                
+
                 with col1:
-                new_username = st.text_input("👤 Nom d'utilisateur", 
-                                          key="reg_user",
-                                              help="Choisissez un nom d'utilisateur unique (3-50 caractères)")
-                    
-                    new_email = st.text_input("📧 Adresse e-mail", 
+                    new_username = st.text_input("👤 Nom d'utilisateur",
+                                              key="reg_user",
+                                                  help="Choisissez un nom d'utilisateur unique (3-50 caractères)")
+
+                    new_email = st.text_input("📧 Adresse e-mail",
                                             key="reg_email",
                                             help="Votre adresse e-mail valide")
-                
-                new_password = st.text_input("🔒 Mot de passe", 
+
+                new_password = st.text_input("🔒 Mot de passe",
                                           type="password",
                                           key="reg_pwd",
                                               help="Minimum 8 caractères avec majuscule, minuscule, chiffre et caractère spécial")
-                
+
                 with col2:
                     first_name = st.text_input("📝 Prénom", key="reg_first_name")
                     last_name = st.text_input("📝 Nom de famille", key="reg_last_name")
@@ -687,11 +687,11 @@ if choice == "📝 Inscription":
                         "Abidjan", "San-Pédro", "Gagnoa", "Divo", "Yamoussoukro",
                         "Bouaké", "Korhogo", "Man", "Daloa", "Autre"
                     ], key="reg_region")
-                
+
                 # Politique de gestion des données
                 st.markdown("---")
                 st.markdown("### 📋 Politique de gestion des données")
-                
+
                 with st.expander("📖 Lire la politique de gestion des données complète"):
                     try:
                         with open("POLITIQUE_GESTION_DONNEES.md", "r", encoding="utf-8") as f:
@@ -699,21 +699,21 @@ if choice == "📝 Inscription":
                         st.markdown(policy_content)
                     except FileNotFoundError:
                         st.info("📄 Politique de gestion des données en cours de chargement...")
-                
+
                 consent_gdpr = st.checkbox(
                     "✅ J'accepte la politique de gestion des données et j'autorise le traitement de mes données personnelles",
                     key="reg_consent",
                     value=False
                 )
-                
+
                 confirm_password = st.text_input("🔄 Confirmer le mot de passe",
                                               type="password",
                                               key="reg_confirm",
                                               help="Retapez votre mot de passe")
-                
+
                 # Bouton d'inscription
                 submit = st.form_submit_button("🚀 Créer mon compte", use_container_width=True)
-                
+
                 if submit:
                     # Validation des champs
                     if not all([new_username, new_email, new_password, confirm_password]):
@@ -727,7 +727,7 @@ if choice == "📝 Inscription":
                     else:
                         # Utilisation du nouveau système d'authentification
                         success, result = auth.register_user(
-                            new_username, new_email, new_password, 
+                            new_username, new_email, new_password,
                             first_name, last_name, region
                         )
                         if success:
@@ -736,7 +736,7 @@ if choice == "📝 Inscription":
                             st.info("🔄 Vous pouvez maintenant vous connecter avec vos identifiants")
                         else:
                             st.error(f"❌ {result}")
-            
+
             # Pied de page
             st.markdown("""
                 <div style="text-align: center; margin-top: 20px; font-size: 14px; color: #666;">
@@ -749,10 +749,10 @@ if choice == "📝 Inscription":
 elif choice == "🔑 Connexion":
     # Création d'une mise en page à trois colonnes pour centrer le contenu
     col1, col2, col3 = st.columns([1,2,1])
-    
+
     with col2:
         st.title("🎯 CONNEXION")
-        
+
         # Container stylisé pour le formulaire de connexion
         with st.container():
             st.markdown("""
@@ -763,25 +763,25 @@ elif choice == "🔑 Connexion":
                     </p>
                 </div>
             """, unsafe_allow_html=True)
-            
+
             # Formulaire de connexion
             with st.form("login_form"):
-                uname = st.text_input("👤 Nom d'utilisateur", 
+                uname = st.text_input("👤 Nom d'utilisateur",
                                     key="login_user",
                                     help="Entrez votre nom d'utilisateur")
-                
-                pwd = st.text_input("🔒 Mot de passe", 
+
+                pwd = st.text_input("🔒 Mot de passe",
                                   type="password",
                                   key="login_pwd",
                                   help="Entrez votre mot de passe")
-                
+
                 # Case à cocher "Se souvenir de moi"
-                remember_me = st.checkbox("Se souvenir de moi", 
+                remember_me = st.checkbox("Se souvenir de moi",
                                         help="Cochez cette case pour rester connecté")
-                
+
                 # Bouton de connexion
                 submit = st.form_submit_button("Se connecter", use_container_width=True)
-                
+
                 if submit:
                     if not uname or not pwd:
                         st.error("⚠️ Veuillez remplir tous les champs.")
@@ -799,7 +799,7 @@ elif choice == "🔑 Connexion":
                             st.rerun()
                         else:
                             st.error(f"❌ {result}")
-            
+
             # Pied de page
             st.markdown("""
                 <div style="text-align: center; margin-top: 20px; font-size: 14px; color: #666;">
@@ -813,12 +813,12 @@ elif choice == "🚪 Déconnexion" and st.session_state.user_id is not None:
     # Utilisation du nouveau système d'authentification
     if "session_token" in st.session_state:
         auth.logout_user(st.session_state.session_token)
-    
+
     # Nettoyage de la session
     for key in ["user_id", "username", "session_token", "logged_in"]:
         if key in st.session_state:
             del st.session_state[key]
-    
+
     st.success("✅ Déconnexion réussie !")
     st.info("Vous avez été déconnecté de votre compte.")
     time.sleep(2)
@@ -829,7 +829,7 @@ elif choice == "📊 Prédiction" and st.session_state.user_id is not None:
     # Bannière personnalisée pour la page de prédiction
     create_header_banner("Prédiction")
     st.title("🎯 PRÉDICTION DE LA PRODUCTIVITÉ CACAO")
-    
+
     # Introduction avec un conteneur stylisé
     with st.container():
         st.markdown("""
@@ -860,7 +860,7 @@ elif choice == "📊 Prédiction" and st.session_state.user_id is not None:
     with tab1:
         st.markdown("### 🌱 Caractéristiques de la plantation")
         col1, col2 = st.columns(2)
-        
+
         with col1:
             age_verger = st.number_input(
                 "Âge du verger (années)",
@@ -883,7 +883,7 @@ elif choice == "📊 Prédiction" and st.session_state.user_id is not None:
                 ("Oui", "Non"),
                 help="Usage d'amendements organiques."
             )
-        
+
         with col2:
             maladie = st.selectbox(
                 "Présence de maladies",
@@ -931,28 +931,28 @@ elif choice == "📊 Prédiction" and st.session_state.user_id is not None:
     with tab3:
         st.markdown("### 🌍 Localisation et climat")
         col1, col2 = st.columns(2)
-        
+
         with col1:
             region = st.selectbox(
                 "Région",
                 ("Indenie-Djuablin", "Yamoussoukro", "La Me", "San-Pedro", "Grand-Ponts"),
                 help="Région administrative de la parcelle."
             )
-            
+
             # Ajout d'une carte (placeholder)
             st.markdown("""
                 <div style="background-color: #eef7fa; padding: 10px; border-radius: 5px; margin-top: 10px;">
                     <p>📍 Région sélectionnée : <strong>{}</strong></p>
                 </div>
             """.format(region), unsafe_allow_html=True)
-            
+
         with col2:
             pluviometrie = st.selectbox(
                 "Niveau de pluviométrie",
                 ("Moyenne", "Élevée", "Faible"),
                 help="Régime annuel des précipitations."
             )
-            
+
             # Indication visuelle du niveau de pluviométrie
             pluv_colors = {"Faible": "🔴", "Moyenne": "🟡", "Élevée": "🟢"}
             st.markdown(f"""
@@ -965,7 +965,7 @@ elif choice == "📊 Prédiction" and st.session_state.user_id is not None:
     with tab4:
         st.markdown("### 👤 Informations sur l'exploitant")
         col1, col2 = st.columns(2)
-        
+
         with col1:
             sexe = st.selectbox(
                 "Genre",
@@ -1001,23 +1001,23 @@ elif choice == "📊 Prédiction" and st.session_state.user_id is not None:
                 "Fongicide": [fongicide],
                 "Maladie": [maladie],
             }
-            
+
             # Création du DataFrame et prédiction
             df_input = pd.DataFrame(data)
             X_trans = xgb_model.named_steps["prep"].transform(df_input)
             pred = xgb_model.named_steps["model"].predict(X_trans)[0]
-            
+
             # Variables pour les calculs
             production = pred  # t/ha
             production_kg = production * 1000  # Conversion en kg/ha
             prix_vente = prix_a  # Prix en FCFA/kg
             revenu = round(production_kg * prix_vente)  # FCFA/ha
             benefice = round(revenu - cout_prod)  # FCFA/ha
-            
+
             # Fonction pour formater les grands nombres avec espace comme séparateur
             def format_number(n):
                 return f"{n:,.0f}".replace(",", " ")
-            
+
             # Style CSS commun pour les cartes
             card_style = """
                 background-color: white;
@@ -1031,10 +1031,10 @@ elif choice == "📊 Prédiction" and st.session_state.user_id is not None:
                 justify-content: space-between;
                 min-height: 120px;
             """
-            
+
             # Affichage en 3 colonnes
             col1, col2, col3 = st.columns(3)
-            
+
             with col1:
                 st.markdown(f"""
                     <div style="{card_style}">
@@ -1053,7 +1053,7 @@ elif choice == "📊 Prédiction" and st.session_state.user_id is not None:
                         </div>
                     </div>
                 """, unsafe_allow_html=True)
-            
+
             with col2:
                 st.markdown(f"""
                     <div style="{card_style}">
@@ -1072,7 +1072,7 @@ elif choice == "📊 Prédiction" and st.session_state.user_id is not None:
                         </div>
                     </div>
                 """, unsafe_allow_html=True)
-            
+
             with col3:
                 st.markdown(f"""
                     <div style="{card_style}">
@@ -1104,7 +1104,7 @@ elif choice == "📊 Prédiction" and st.session_state.user_id is not None:
                         <li style="margin-bottom:6px;">• Bénéfice = Revenu − Coût = {format_number(revenu)} − {format_number(cout_prod)} = {format_number(benefice)} FCFA/ha</li>
                     </ul>
                 </div>
-                
+
                 <p style="font-size:13px; color:#666; margin-top:15px; font-style:italic; text-align:center;">
                     Ces estimations sont basées sur les paramètres fournis.<br>
                     Les résultats réels peuvent varier en fonction des conditions du marché et d'autres facteurs.
@@ -1128,13 +1128,13 @@ elif choice == "📊 Prédiction" and st.session_state.user_id is not None:
 
             # Ajout des visualisations et comparaisons
             st.markdown("### 📊 Analyse comparative")
-            
+
             # Comparaison avec les moyennes régionales
             moy_region = MOYENNES_REGIONALES[region]
-            
+
             # Création du graphique de comparaison
             fig_comp = go.Figure()
-            
+
             # Production
             fig_comp.add_trace(go.Bar(
                 name='Votre exploitation',
@@ -1142,21 +1142,21 @@ elif choice == "📊 Prédiction" and st.session_state.user_id is not None:
                 y=[pred, cout_prod/10000],
                 marker_color=['#2E8B57', '#1a472a']
             ))
-            
+
             fig_comp.add_trace(go.Bar(
                 name=f'Moyenne {region}',
                 x=['Production (t/ha)', 'Coût (FCFA/ha/10000)'],
                 y=[moy_region['production'], moy_region['cout']/10000],
                 marker_color=['rgba(46, 139, 87, 0.5)', 'rgba(26, 71, 42, 0.5)']
             ))
-            
+
             fig_comp.update_layout(
                 title="📊 COMPARAISON AVEC LA MOYENNE RÉGIONALE",
                 barmode='group',
                 plot_bgcolor='white',
                 height=400
             )
-            
+
             st.plotly_chart(fig_comp, use_container_width=True)
 
             # Graphique en anneau pour la répartition financière
@@ -1166,17 +1166,17 @@ elif choice == "📊 Prédiction" and st.session_state.user_id is not None:
                 hole=.3,
                 marker_colors=['#1a472a', '#2E8B57' if benefice >= 0 else '#d32f2f']
             )])
-            
+
             fig_fin.update_layout(
                 title="💰 RÉPARTITION FINANCIÈRE",
                 height=400
             )
-            
+
             st.plotly_chart(fig_fin, use_container_width=True)
 
             # Suggestions d'optimisation
             st.markdown("### 💡 Suggestions d'optimisation")
-            
+
             suggestions_a_afficher = []
             if pred < moy_region['production']:
                 suggestions_a_afficher.extend(SUGGESTIONS['production_faible'])
@@ -1191,15 +1191,15 @@ elif choice == "📊 Prédiction" and st.session_state.user_id is not None:
                         <h4 style="color: #2E86AB;">Pistes d'amélioration :</h4>
                         <ul style="list-style-type: none; padding-left: 0;">
                 """, unsafe_allow_html=True)
-                
+
                 for suggestion in suggestions_a_afficher:
                     st.markdown(f"<li style='margin: 10px 0;'>{suggestion}</li>", unsafe_allow_html=True)
-                
+
                 st.markdown("</ul></div>", unsafe_allow_html=True)
-            
+
             # Indicateurs de performance
             st.markdown("### 📈 Indicateurs de performance")
-            
+
             # Style pour les tooltips d'aide
             help_style = """
                 <style>
@@ -1235,9 +1235,9 @@ elif choice == "📊 Prédiction" and st.session_state.user_id is not None:
                 </style>
             """
             st.markdown(help_style, unsafe_allow_html=True)
-            
+
             col1, col2, col3 = st.columns(3)
-            
+
             with col1:
                 prod_ratio = (pred / moy_region['production']) * 100
                 delta_prod = prod_ratio - 100
@@ -1257,7 +1257,7 @@ elif choice == "📊 Prédiction" and st.session_state.user_id is not None:
                         </span>
                     </div>
                 """, unsafe_allow_html=True)
-            
+
             with col2:
                 cout_ratio = (cout_prod / moy_region['cout']) * 100
                 delta_cout = 100 - cout_ratio  # Inversé car moins de coût est positif
@@ -1277,7 +1277,7 @@ elif choice == "📊 Prédiction" and st.session_state.user_id is not None:
                         </span>
                     </div>
                 """, unsafe_allow_html=True)
-            
+
             with col3:
                 moy_benefice = moy_region['production'] * prix_a - moy_region['cout']
                 benef_ratio = (benefice / moy_benefice) * 100 if moy_benefice > 0 else 0
@@ -1353,7 +1353,7 @@ elif choice == "📥 Soumettre données" and st.session_state.user_id is not Non
     with tab1:
         st.markdown("### 🌱 Caractéristiques de la plantation")
         col1, col2 = st.columns(2)
-        
+
         with col1:
             age_verger2 = st.number_input(
                 "Âge du verger (années)",
@@ -1380,7 +1380,7 @@ elif choice == "📥 Soumettre données" and st.session_state.user_id is not Non
                 key="s_fumier",
                 help="Usage d'amendements organiques"
             )
-        
+
         with col2:
             maladie2 = st.selectbox(
                 "Présence de maladies",
@@ -1411,7 +1411,7 @@ elif choice == "📥 Soumettre données" and st.session_state.user_id is not Non
     with tab2:
         st.markdown("### 💰 Données Économiques")
         col1, col2, col3 = st.columns(3)
-        
+
         with col1:
             cout_prod = st.number_input(
                 "Coût de production (FCFA/ha)",
@@ -1446,7 +1446,7 @@ elif choice == "📥 Soumettre données" and st.session_state.user_id is not Non
     with tab3:
         st.markdown("### 🌍 Localisation et climat")
         col1, col2 = st.columns(2)
-        
+
         with col1:
             region2 = st.selectbox(
                 "Région",
@@ -1454,14 +1454,14 @@ elif choice == "📥 Soumettre données" and st.session_state.user_id is not Non
                 key="s_region",
                 help="Région administrative de la parcelle"
             )
-            
+
             # Affichage de la région sélectionnée
             st.markdown(f"""
                 <div style="background-color: #eef7fa; padding: 10px; border-radius: 5px; margin-top: 10px;">
                     <p>📍 Région sélectionnée : <strong>{region2}</strong></p>
                 </div>
             """, unsafe_allow_html=True)
-            
+
         with col2:
             pluviometrie2 = st.selectbox(
                 "Niveau de pluviométrie",
@@ -1469,7 +1469,7 @@ elif choice == "📥 Soumettre données" and st.session_state.user_id is not Non
                 key="s_pluv",
                 help="Régime des précipitations de l'année"
             )
-            
+
             # Indication visuelle du niveau de pluviométrie
             pluv_colors = {"Faible": "🔴", "Moyenne": "🟡", "Élevée": "🟢"}
             st.markdown(f"""
@@ -1526,7 +1526,7 @@ elif choice == "📥 Soumettre données" and st.session_state.user_id is not Non
         )
         conn.commit()
         conn.close()
-        
+
         st.success("✅ Données enregistrées avec succès ! Merci pour votre contribution.")
         st.balloons()  # Petit effet de célébration
 
@@ -1535,7 +1535,7 @@ elif choice == "📂 Mes données" and st.session_state.user_id is not None:
     # Bannière personnalisée pour la page historique
     create_header_banner("Historique")
     st.title("📈 HISTORIQUE DE MES DONNÉES")
-    
+
     # Introduction stylisée
     st.markdown("""
         <div style="background-color: #f0f8ff; padding: 20px; border-radius: 10px; margin-bottom: 25px;">
@@ -1580,13 +1580,13 @@ elif choice == "📂 Mes données" and st.session_state.user_id is not None:
         # Onglet Tableau de données
         with tab1:
             st.markdown("### 📋 Vos données soumises")
-            
+
             # Formatage des colonnes pour un meilleur affichage
             df_display = df_user.copy()
             df_display['date_ajout'] = pd.to_datetime(df_display['date_ajout']).dt.strftime('%d/%m/%Y')
             df_display['Cout_production_ha'] = df_display['Cout_production_ha'].apply(lambda x: f"{x:,.0f} FCFA".replace(",", " "))
             df_display['Productivite'] = df_display['Productivite'].apply(lambda x: f"{x:.3f} t/ha")
-            
+
             st.dataframe(
                 df_display,
                 use_container_width=True,
@@ -1596,9 +1596,9 @@ elif choice == "📂 Mes données" and st.session_state.user_id is not None:
         # Onglet Analyses
         with tab2:
             st.markdown("### 📊 Analyse de vos données")
-            
+
             col1, col2 = st.columns(2)
-            
+
             with col1:
                 # Évolution de la productivité
                 fig_prod = px.line(
@@ -1632,7 +1632,7 @@ elif choice == "📂 Mes données" and st.session_state.user_id is not None:
             # Statistiques descriptives
             st.markdown("### 📈 Statistiques clés")
             col1, col2, col3 = st.columns(3)
-            
+
             with col1:
                 prod_moy = df_user['Productivite'].mean()
                 prod_max = df_user['Productivite'].max()
@@ -1664,7 +1664,7 @@ elif choice == "📂 Mes données" and st.session_state.user_id is not None:
             # Analyse des pratiques agricoles
             st.markdown("### 🌱 Analyse des pratiques")
             col1, col2 = st.columns(2)
-            
+
             with col1:
                 pratiques = pd.DataFrame({
                     'Pratique': ['Engrais', 'Agroforesterie', 'Fumier', 'Herbicide', 'Insecticide', 'Fongicide'],
@@ -1677,7 +1677,7 @@ elif choice == "📂 Mes données" and st.session_state.user_id is not None:
                         (df_user['Fongicide'] == 'Oui').mean() * 100
                     ]
                 })
-                
+
                 fig_pratiques = px.bar(
                     pratiques,
                     x='Pratique',
@@ -1701,7 +1701,7 @@ elif choice == "📂 Mes données" and st.session_state.user_id is not None:
         # Onglet Export
         with tab3:
             st.markdown("### 📥 Exporter vos données")
-            
+
             # Export CSV
             csv = df_user.to_csv(index=False).encode("utf-8")
             st.download_button(
@@ -1711,7 +1711,7 @@ elif choice == "📂 Mes données" and st.session_state.user_id is not None:
                 mime="text/csv",
                 help="Téléchargez vos données au format CSV pour les analyser dans un tableur"
             )
-            
+
             # Aperçu des données à exporter
             with st.expander("👁️ Aperçu des données à exporter"):
                 st.dataframe(df_user.head(), use_container_width=True)
@@ -1721,7 +1721,7 @@ elif choice == "🤖 Assistant IA" and st.session_state.user_id is not None:
     # Bannière personnalisée pour l'assistant IA
     create_header_banner("Assistant")
     st.title("🤖 ASSISTANT IA")
-    
+
     st.markdown("""
         <div style="background-color: #f0f8ff; padding: 20px; border-radius: 10px; margin-bottom: 25px;">
             <h3 style="color: #2E86AB;">🤖 Assistant IA Mon Cacao</h3>
@@ -1736,23 +1736,23 @@ elif choice == "🤖 Assistant IA" and st.session_state.user_id is not None:
             </p>
         </div>
     """, unsafe_allow_html=True)
-    
+
     # Interface de chat avec l'IA
     if "messages" not in st.session_state:
         st.session_state.messages = []
-    
+
     # Affichage des messages
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
             st.markdown(message["content"])
-    
+
     # Interface de saisie
     if prompt := st.chat_input("Posez votre question à l'assistant IA..."):
         # Ajouter le message utilisateur
         st.session_state.messages.append({"role": "user", "content": prompt})
         with st.chat_message("user"):
             st.markdown(prompt)
-        
+
         # Simuler une réponse de l'IA
         with st.chat_message("assistant"):
             response = f"🤖 **Assistant IA Mon Cacao**\n\nMerci pour votre question ! Je suis là pour vous aider avec votre production de cacao. Voici une réponse personnalisée basée sur vos données..."
@@ -1764,7 +1764,7 @@ elif choice == "💡 Conseils" and st.session_state.user_id is not None:
     # Bannière personnalisée pour les conseils
     create_header_banner("Conseil")
     st.title("💡 CONSEILS PERSONNALISÉS")
-    
+
     st.markdown("""
         <div style="background-color: #f0f8ff; padding: 20px; border-radius: 10px; margin-bottom: 25px;">
             <h3 style="color: #2E86AB;">💡 Conseils pour optimiser votre production</h3>
@@ -1773,10 +1773,10 @@ elif choice == "💡 Conseils" and st.session_state.user_id is not None:
             </p>
         </div>
     """, unsafe_allow_html=True)
-    
+
     # Conseils par catégorie
     col1, col2 = st.columns(2)
-    
+
     with col1:
         st.markdown("### 🌱 Pratiques agricoles")
         st.info("""
@@ -1785,7 +1785,7 @@ elif choice == "💡 Conseils" and st.session_state.user_id is not None:
         - Respectez les doses recommandées
         - Fertilisez en début de saison des pluies
         """)
-        
+
         st.markdown("### 💧 Gestion de l'eau")
         st.success("""
         **Irrigation efficace :**
@@ -1793,7 +1793,7 @@ elif choice == "💡 Conseils" and st.session_state.user_id is not None:
         - Évitez l'excès d'eau
         - Utilisez le paillage
         """)
-    
+
     with col2:
         st.markdown("### 🛡️ Protection des cultures")
         st.warning("""
@@ -1802,7 +1802,7 @@ elif choice == "💡 Conseils" and st.session_state.user_id is not None:
         - Traitez préventivement
         - Utilisez des variétés résistantes
         """)
-        
+
         st.markdown("### 📊 Optimisation des coûts")
         st.info("""
         **Réduction des coûts :**
