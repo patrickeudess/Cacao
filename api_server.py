@@ -8,6 +8,7 @@ from database import Database
 import pyotp
 from pdf_generator import PDFGenerator
 from io import BytesIO
+from datetime import datetime
 
 app = Flask(__name__)
 CORS(app)  # Permet les requêtes cross-origin pour le frontend
@@ -18,9 +19,9 @@ db = Database()
 # Charger le modèle XGBoost
 MODEL_PATH = os.path.join(os.path.dirname(__file__), "model_productivite_xgb.pkl")
 try:
-xgb_model = joblib.load(MODEL_PATH)
+    xgb_model = joblib.load(MODEL_PATH)
     MODEL_LOADED = True
-except:
+except Exception:
     MODEL_LOADED = False
     print("⚠️ Modèle XGBoost non trouvé. Les prédictions utiliseront le mode simulation.")
 
@@ -445,28 +446,28 @@ def predict():
         
         # Utiliser le modèle si disponible, sinon simulation
         if MODEL_LOADED:
-        # Création du dictionnaire de données - EXACTEMENT comme dans Streamlit
-        model_data = {
-            "Coût_production/ha": [data['cout_prod']],
-            "Age_verger": [data['age_verger']],
-            "Région": [data['region']],
-            "Pluviometrie": [data['pluviometrie']],
-            "Sexe": [data['sexe']],
+            # Création du dictionnaire de données - EXACTEMENT comme dans Streamlit
+            model_data = {
+                "Coût_production/ha": [data['cout_prod']],
+                "Age_verger": [data['age_verger']],
+                "Région": [data['region']],
+                "Pluviometrie": [data['pluviometrie']],
+                "Sexe": [data['sexe']],
                 "Niveau_education": ["Non renseigné"],
-            "Competences": [data['competences']],
-            "Engrais chimique": [data['engrais']],
-            "Agroforesterie": [data['agroforest']],
-            "fumier/ compost": [data['fumier']],
-            "Herbicide": [data['herbicide']],
-            "Insecticide": [data['insecticide']],
-            "Fongicide": [data['fongicide']],
-            "Maladie": [data['maladie']],
-        }
-        
+                "Competences": [data['competences']],
+                "Engrais chimique": [data['engrais']],
+                "Agroforesterie": [data['agroforest']],
+                "fumier/ compost": [data['fumier']],
+                "Herbicide": [data['herbicide']],
+                "Insecticide": [data['insecticide']],
+                "Fongicide": [data['fongicide']],
+                "Maladie": [data['maladie']],
+            }
+
             # Création du DataFrame et prédiction
-        df_input = pd.DataFrame(model_data)
-        X_trans = xgb_model.named_steps["prep"].transform(df_input)
-        pred = xgb_model.named_steps["model"].predict(X_trans)[0]
+            df_input = pd.DataFrame(model_data)
+            X_trans = xgb_model.named_steps["prep"].transform(df_input)
+            pred = xgb_model.named_steps["model"].predict(X_trans)[0]
             production = pred  # t/ha
         else:
             # Mode simulation
@@ -486,14 +487,14 @@ def predict():
         return jsonify({
             "success": True,
             "prediction": {
-                "productivity_t_ha": round(production, 3),
-                "productivity_kg_ha": round(production_kg),
-                "revenue_fcfa": revenu,
-                "benefit_fcfa": benefice,
-                "confidence": confidence,
+                "productivity_t_ha": round(float(production), 3),
+                "productivity_kg_ha": round(float(production_kg)),
+                "revenue_fcfa": int(revenu),
+                "benefit_fcfa": int(benefice),
+                "confidence": float(confidence),
                 "recommendation": recommendation,
-                "price_per_kg": prix_vente,
-                "cost_per_ha": data['cout_prod']
+                "price_per_kg": float(prix_vente),
+                "cost_per_ha": float(data['cout_prod'])
             },
             "input_data": data,
             "model_info": {
